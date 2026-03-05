@@ -1,15 +1,16 @@
 <?php
+//premenne pre uchovanie vstupov a výsledku
 $first  = '';
 $second = '';
 $op     = '+';
 
 $result = null;
 $error  = null;
-
+//funkcia pre bezpečné zobrazenie textu v HTML
 function e(string $text): string {
     return htmlspecialchars($text, ENT_QUOTES, 'UTF-8');
 }
-
+//funkcia pro výpočet výsledkuna základě zadaných čísel a operace
 function calculate(float $a, float $b, string $op, ?string &$error): ?float {
     if ($op === '+') return $a + $b;
     if ($op === '-') return $a - $b;
@@ -26,7 +27,7 @@ function calculate(float $a, float $b, string $op, ?string &$error): ?float {
     $error = 'Neznáma operácia.';
     return null;
 }
-
+//zpracování formuláře při POST požadavku
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $first  = $_POST['a'] ?? '';
     $second = $_POST['b'] ?? '';
